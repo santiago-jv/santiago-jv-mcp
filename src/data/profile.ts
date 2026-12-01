@@ -71,8 +71,8 @@ export const SANTIAGO_IDENTITY = {
     },
   ],
   summary: {
-    en: 'Systems Engineer and Senior Software Engineer with 5+ years of experience building and scaling products for startups and international companies. Specializes in backend engineering (Node.js, NestJS, TypeScript, Java, Spring Boot), Hexagonal Architecture & DDD, cloud infrastructure (AWS, Google Cloud Functions, Cloudflare Workers), concurrency control with Redis locks, observability (Datadog), product analytics (CleverTap, Metabase), and applied AI internal tooling (Model Context Protocol servers, team skills/plugins, and LLM workflow rules). Known for owning features end-to-end alongside product, operations, support, and finance.',
-    es: 'Ingeniero de Sistemas y Senior Software Engineer con más de 5 años de experiencia construyendo y escalando productos para startups y empresas internacionales. Especializado en desarrollo backend (Node.js, NestJS, TypeScript, Java, Spring Boot), Arquitectura Hexagonal y DDD, infraestructura cloud (AWS, Google Cloud Functions, Cloudflare Workers), control de concurrencia con locks en Redis, observabilidad (Datadog), analítica de producto (CleverTap, Metabase) y tooling interno con IA (servidores MCP, plugins/skills por equipo y reglas de prompting). Reconocido por liderar funcionalidades de punta a punta junto a producto, operaciones, soporte y finanzas.',
+    en: 'Systems Engineer and Senior Software Engineer with 5+ years of experience building and scaling products for startups and international companies. Specializes in backend engineering (Node.js, NestJS, TypeScript, Java, Spring Boot, Python), Hexagonal Architecture & DDD, cloud infrastructure (AWS, Google Cloud Functions, Cloudflare Workers), concurrency control with Redis locks, observability (Datadog), product analytics (CleverTap, Metabase), and applied AI internal tooling (Model Context Protocol servers, team skills/plugins, and LLM workflow rules). Known for owning features end-to-end alongside product, operations, support, and finance.',
+    es: 'Ingeniero de Sistemas y Senior Software Engineer con más de 5 años de experiencia construyendo y escalando productos para startups y empresas internacionales. Especializado en desarrollo backend (Node.js, NestJS, TypeScript, Java, Spring Boot, Python), Arquitectura Hexagonal y DDD, infraestructura cloud (AWS, Google Cloud Functions, Cloudflare Workers), control de concurrencia con locks en Redis, observabilidad (Datadog), analítica de producto (CleverTap, Metabase) y tooling interno con IA (servidores MCP, plugins/skills por equipo y reglas de prompting). Reconocido por liderar funcionalidades de punta a punta junto a producto, operaciones, soporte y finanzas.',
   },
   education: [
     {
@@ -267,6 +267,18 @@ export const SKILL_MATRIX: SkillEntry[] = [
     evidence: {
       en: 'Enterprise backend services and microservices architecture alongside TypeScript/NestJS ecosystems.',
       es: 'Servicios backend empresariales y arquitectura de microservicios junto con ecosistemas TypeScript/NestJS.',
+    },
+  },
+  {
+    id: 'python',
+    name: 'Python (FastAPI & AI Automation)',
+    category: 'backend',
+    tier: 'strong',
+    years: 2,
+    aliases: ['python', 'fastapi', 'django', 'flask', 'pydantic'],
+    evidence: {
+      en: 'Backend services, FastAPI microservices, data/RAG pipelines, and internal AI automation tooling.',
+      es: 'Servicios backend, microservicios con FastAPI, pipelines de datos/RAG y herramientas internas de automatización con IA.',
     },
   },
   {
@@ -564,11 +576,11 @@ export const NON_PRIMARY_TECH_SIGNALS: Array<{
   note: { en: string; es: string };
 }> = [
   {
-    label: 'Python / Django / FastAPI (Primary Backend)',
-    patterns: ['django', 'fastapi', 'flask', 'pytorch', 'tensorflow'],
+    label: 'ML Model Training from Scratch (PyTorch / TensorFlow)',
+    patterns: ['pytorch', 'tensorflow'],
     note: {
-      en: 'Primary backend depth is in TypeScript/Node.js/NestJS and Java/Spring Boot rather than Python web frameworks or ML model training.',
-      es: 'La profundidad principal en backend está en TypeScript/Node.js/NestJS y Java/Spring Boot, no en frameworks Python o entrenamiento de modelos ML.',
+      en: 'Strong production Python & applied AI/RAG/MCP engineering, focused on backend services and LLM orchestration rather than training deep learning models from scratch.',
+      es: 'Sólida experiencia en Python e IA aplicada (RAG, MCP y servicios backend), enfocada en orquestación e ingeniería más que en entrenar modelos desde cero.',
     },
   },
   {

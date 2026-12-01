@@ -1069,7 +1069,8 @@ export function renderAppleDocsHtml({
         { label: 'TypeScript (4.5y)', aliases: ['typescript', 'ts'] },
         { label: 'Node.js (4.5y)', aliases: ['node.js', 'nodejs', 'node'] },
         { label: 'NestJS (3y)', aliases: ['nestjs', 'nest.js'] },
-        { label: 'Java & Spring Boot', aliases: ['java', 'spring boot', 'springboot'] },
+        { label: 'Java & Spring Boot (2y)', aliases: ['java', 'spring boot', 'springboot'] },
+        { label: 'Python & FastAPI (2y)', aliases: ['python', 'fastapi', 'django', 'flask'] },
         { label: 'Hexagonal Architecture & DDD', aliases: ['hexagonal', 'ddd', 'domain-driven', 'clean architecture', 'arquitectura hexagonal'] },
         { label: 'PostgreSQL & SQL', aliases: ['postgresql', 'postgres', 'sql', 'mysql'] },
         { label: 'MongoDB', aliases: ['mongodb', 'mongo', 'nosql'] },
@@ -1096,9 +1097,9 @@ export function renderAppleDocsHtml({
           es: 'Kubernetes SRE: Experiencia en AWS ECS, Docker y Serverless más que administración dedicada de clústeres K8s.'
         },
         {
-          patterns: ['django', 'fastapi', 'pytorch'],
-          en: 'Python / ML: Specializes in applied LLM/MCP integration & TypeScript/Java backends.',
-          es: 'Python / ML: Especializado en integración aplicada de LLMs/MCP y backends TypeScript/Java.'
+          patterns: ['pytorch', 'tensorflow'],
+          en: 'ML Model Training: Specializes in Python backend services, applied LLM/MCP integration & TypeScript/Java backends.',
+          es: 'Entrenamiento ML: Especializado en servicios Python, integración aplicada de LLMs/MCP y backends TypeScript/Java.'
         },
         {
           patterns: ['c#', '.net', 'dotnet'],
