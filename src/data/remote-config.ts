@@ -102,7 +102,7 @@ export async function getLiveIdentity(
     const response = await fetch(endpoint, {
       method: 'GET',
       headers: { Accept: 'application/json' },
-      signal: AbortSignal.timeout(1500),
+      signal: AbortSignal.timeout(3500),
     });
     if (!response.ok) {
       return cachedIdentity || (SANTIAGO_IDENTITY as unknown as LiveSantiagoIdentity);
