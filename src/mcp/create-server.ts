@@ -9,6 +9,7 @@ import {
   WORK_EXPERIENCE,
 } from '../data/profile.js';
 import { getLiveIdentity } from '../data/remote-config.js';
+import { WORK_MODALITY_VALUES } from '../domain/enums.js';
 import { evaluateVacancyMatch } from '../domain/vacancy-matcher.js';
 
 export const PUBLIC_TOOL_CATALOG = [
@@ -332,7 +333,7 @@ export function createSantiagoMcpServer(version = '1.0.0'): McpServer {
           .optional()
           .describe('Optional list of bonus / nice-to-have skills.'),
         modality: z
-          .enum(['remote', 'hybrid', 'onsite', 'unspecified'])
+          .enum(WORK_MODALITY_VALUES)
           .optional()
           .describe('Work modality of the role.'),
         location_requirement: z

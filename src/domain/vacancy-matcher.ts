@@ -1,4 +1,11 @@
 import {
+  SCORE_THRESHOLDS,
+  VERDICT_TIER,
+  type VerdictTier,
+  WORK_MODALITY,
+  type WorkModality,
+} from './enums.js';
+import {
   type Language,
   NON_PRIMARY_TECH_SIGNALS,
   SANTIAGO_IDENTITY,
@@ -12,7 +19,7 @@ export interface VacancyEvaluationInput {
   company_name?: string;
   required_skills?: string[];
   nice_to_have_skills?: string[];
-  modality?: 'remote' | 'hybrid' | 'onsite' | 'unspecified';
+  modality?: WorkModality;
   location_requirement?: string;
   min_years_experience?: number;
   language?: Language;
@@ -21,7 +28,7 @@ export interface VacancyEvaluationInput {
 export interface VacancyEvaluationResult {
   candidate: string;
   overallScore: number;
-  verdictTier: 'STRONG_FIT' | 'GOOD_FIT' | 'PARTIAL_FIT' | 'LOW_OVERLAP';
+  verdictTier: VerdictTier;
   verdictHeadline: string;
   shouldInterview: boolean;
   breakdown: {
@@ -227,8 +234,8 @@ export function evaluateVacancyMatch(input: VacancyEvaluationInput): VacancyEval
       : 'Compatible: ready for 100% Remote work (US/EST overlap UTC-5, LatAm, Global) or Hybrid/On-site in Barranquilla / Santa Marta, Colombia.';
 
   const mentionsOnsite =
-    input.modality === 'onsite' ||
-    input.modality === 'hybrid' ||
+    input.modality === WORK_MODALITY.ONSITE ||
+    input.modality === WORK_MODALITY.HYBRID ||
     containsTerm(fullCorpus, 'on-site') ||
     containsTerm(fullCorpus, 'onsite') ||
     containsTerm(fullCorpus, 'presencial') ||
@@ -241,7 +248,7 @@ export function evaluateVacancyMatch(input: VacancyEvaluationInput): VacancyEval
     containsTerm(fullCorpus, 'atlántico');
 
   const mentionsRemote =
-    input.modality === 'remote' ||
+    input.modality === WORK_MODALITY.REMOTE ||
     containsTerm(fullCorpus, 'remote') ||
     containsTerm(fullCorpus, 'remoto');
 
@@ -262,13 +269,13 @@ export function evaluateVacancyMatch(input: VacancyEvaluationInput): VacancyEval
 
   const overallScore = Math.max(18, Math.min(98, Math.round(rawOverall)));
 
-  let verdictTier: VacancyEvaluationResult['verdictTier'] = 'GOOD_FIT';
-  if (overallScore >= 85) verdictTier = 'STRONG_FIT';
-  else if (overallScore >= 70) verdictTier = 'GOOD_FIT';
-  else if (overallScore >= 52) verdictTier = 'PARTIAL_FIT';
-  else verdictTier = 'LOW_OVERLAP';
+  let verdictTier: VerdictTier = VERDICT_TIER.GOOD_FIT;
+  if (overallScore >= SCORE_THRESHOLDS.STRONG_FIT) verdictTier = VERDICT_TIER.STRONG_FIT;
+  else if (overallScore >= SCORE_THRESHOLDS.GOOD_FIT) verdictTier = VERDICT_TIER.GOOD_FIT;
+  else if (overallScore >= SCORE_THRESHOLDS.PARTIAL_FIT) verdictTier = VERDICT_TIER.PARTIAL_FIT;
+  else verdictTier = VERDICT_TIER.LOW_OVERLAP;
 
-  const shouldInterview = overallScore >= 68;
+  const shouldInterview = overallScore >= SCORE_THRESHOLDS.INTERVIEW_RECOMMENDED;
 
   const verdictLabels: Record<VacancyEvaluationResult['verdictTier'], { en: string; es: string }> = {
     STRONG_FIT: {
